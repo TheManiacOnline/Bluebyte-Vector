@@ -1,0 +1,5 @@
+{
+  "summary":  "Security review summary and step-by-step verification walkthrough for BlueByte V (Vector) running on Bun.\nCovers hardened Wisp relay IP/origin validation, upstream proxy path and redirect allowlisting, preview iframe messaging and Service Worker validation, guest path sanitization, and zero-vulnerability dependency upgrades.",
+  "updatedAt":  "2026-12-09T12:28:29.334891770Z",
+  "userFacing":  true
+}

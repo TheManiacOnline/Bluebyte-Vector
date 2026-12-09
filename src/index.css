@@ -1,0 +1,180 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+@import "tailwindcss";
+@import "@wterm/dom/css";
+@font-face {
+  font-family: "FreeSans";
+  src: url("/fonts/gnu-freefont/FreeSans.woff") format("woff");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeSans";
+  src: url("/fonts/gnu-freefont/FreeSansOblique.woff") format("woff");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeSans";
+  src: url("/fonts/gnu-freefont/FreeSansBold.woff") format("woff");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeSans";
+  src: url("/fonts/gnu-freefont/FreeSansBoldOblique.woff") format("woff");
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeMono";
+  src: url("/fonts/gnu-freefont/FreeMono.woff") format("woff");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeMono";
+  src: url("/fonts/gnu-freefont/FreeMonoOblique.woff") format("woff");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeMono";
+  src: url("/fonts/gnu-freefont/FreeMonoBold.woff") format("woff");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreeMono";
+  src: url("/fonts/gnu-freefont/FreeMonoBoldOblique.woff") format("woff");
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "FreeSans", sans-serif;
+  --font-mono: "FreeMono", monospace;
+}
+
+:root,
+html[data-theme="dark"] {
+  --bb-bg: #090b10;
+  --bb-surface: rgba(17, 20, 28, 0.84);
+  --bb-surface-solid: #121620;
+  --bb-surface-elevated: rgba(24, 29, 40, 0.92);
+  --bb-bar: rgba(12, 15, 22, 0.72);
+  --bb-fg: #edf1f7;
+  --bb-fg-muted: #94a0b8;
+  --bb-fg-dim: #626e85;
+  --bb-border: rgba(255, 255, 255, 0.09);
+  --bb-border-strong: rgba(255, 255, 255, 0.16);
+  --bb-accent: #3b82f6;
+  --bb-accent-soft: rgba(59, 130, 246, 0.16);
+  --bb-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bb-bg: #eef2f7;
+  --bb-surface: rgba(250, 251, 253, 0.86);
+  --bb-surface-solid: #f8fafc;
+  --bb-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bb-bar: rgba(244, 247, 252, 0.76);
+  --bb-fg: #111622;
+  --bb-fg-muted: #4b5568;
+  --bb-fg-dim: #7b879c;
+  --bb-border: rgba(15, 23, 42, 0.1);
+  --bb-border-strong: rgba(15, 23, 42, 0.18);
+  --bb-accent: #2563eb;
+  --bb-accent-soft: rgba(37, 99, 235, 0.12);
+  --bb-shadow: 0 20px 46px -14px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.09);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bb-bg);
+  color: var(--bb-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--bb-fg) 18%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--bb-fg) 32%, transparent);
+}
+
+/* Glass surfaces */
+.bb-glass {
+  background: var(--bb-surface);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.bb-bar-glass {
+  background: var(--bb-bar);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.bb-window-shadow {
+  box-shadow: var(--bb-shadow);
+}
+
+/* @wterm/dom surface theme alignment */
+.bb-wterm-host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  background: #0a0d14;
+  color: #e6edf7;
+}
+
+html[data-theme="light"] .bb-wterm-host {
+  background: #ffffff;
+  color: #111827;
+}
+
+.bb-wterm-host .wterm,
+.bb-wterm-host .terminal {
+  width: 100%;
+  height: 100%;
+  --term-font-family: "FreeMono", monospace;
+}

@@ -1,0 +1,5 @@
+{
+  "name": "BlueByte V (Vector)",
+  "description": "BlueByte V (Vector) — Client-side WebAssembly Alpine 3.24 & Debian 13 (Trixie) workstation powered by pithings/unkernel Linux 7.x, featuring live APK/APT package management, multi-tab PTY terminal, wland Wayland compositor, virtio-gpu 3D virgl display, 9p host VFS, OPFS snapshots, and Web hardware passthrough.",
+  "requestFramePermissions": []
+}
