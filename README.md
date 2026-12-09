@@ -3,7 +3,7 @@
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-00ffcc.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![Kernel: pithings/unkernel Linux 7.x](https://img.shields.io/badge/Kernel-pithings%2Funkernel%200.3.0-3b82f6.svg)](https://github.com/pithings/unkernel/)
 [![Distro: Alpine 3.24 / Debian 13 Trixie](https://img.shields.io/badge/Distro-Alpine%203.24%20%7C%20Debian%2013-3b82f6.svg)](https://alpinelinux.org/)
-[![Deploy: Vercel](https://img.shields.io/badge/Deploy-Vercel-000000.svg)](https://vercel.com/)
+
 
 **BlueByte V (Vector)** is a React 19 + WebAssembly Linux workstation powered by **`pithings/unkernel@0.3.0`** (`unkernel.dev`), booting a real **Linux 7.x** kernel with **Alpine Linux 3.24** (default) or **Debian 13 (Trixie)** inside the browser — featuring a floating snapping window manager, `@wterm/dom` multi-tab PTY terminal, `wland` Wayland desktop compositor, `virtio-gpu` 3D `virgl`/WebGPU display, live guest `localhost` browser preview via Service Worker, `apk`/`apt` package management, Tailscale mesh & Exit Node support, OPFS storage, and portable `.kwsnap` VM snapshots.
 
